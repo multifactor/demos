@@ -1,0 +1,624 @@
+/* Hacker News Upvote Digest (#3777, screens 236-240 and 247): the website's
+   type and colours, on a page of its own. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-4.1.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0b1020;
+  --slate-900: #0f172a;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --orange: #f97316;
+  --busy: #9a3412;
+  --live: #22c55e;
+  --grad: linear-gradient(to top right in oklab, #ef4444, #eab308);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--slate-900);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  width: 100%;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 100px 64px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The intro: big and centred before the visitor connects (236), smaller
+   over the run once they have (238). */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+body[data-state="before"] main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 72px;
+}
+
+.icon {
+  display: block;
+  width: 68px;
+  height: 68px;
+}
+
+h1 {
+  margin: 28px 0 0;
+  font-size: 49px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.summary {
+  margin: 16px 0 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--slate-600);
+  text-wrap: pretty;
+}
+
+.start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 36px;
+}
+
+.connect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13.33px;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--grad);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+  transition: opacity 0.2s, translate 0.2s;
+}
+
+.connect:active {
+  translate: 0 1px;
+}
+
+/* While the robot check before this run is not passed. */
+.connect:disabled {
+  opacity: 0.5;
+  translate: none;
+  cursor: default;
+}
+
+.connect:focus-visible,
+.code:focus-visible,
+.open:focus-visible {
+  outline: 3px solid rgb(249 115 22 / 0.5);
+  outline-offset: 2px;
+}
+
+/* The brand guide's light icon. On hover its three layers spread to twice
+   their distance and the gaps fade, as our mark does everywhere (236 hover). */
+.mark {
+  flex: none;
+  overflow: visible;
+}
+
+.mark .layer,
+.mark .cut {
+  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+.mark .layer {
+  fill: #fff;
+}
+
+.mark .layer.back {
+  fill: #ffffff64;
+}
+
+.mark .layer.middle {
+  fill: #ffffffb1;
+}
+
+.connect:hover .mark .cut,
+.connect:focus-visible .mark .cut {
+  opacity: 0;
+}
+
+.connect:hover .mark .front,
+.connect:focus-visible .mark .front {
+  transform: translateY(-16.97px);
+}
+
+.connect:hover .mark .cut.middle,
+.connect:focus-visible .mark .cut.middle {
+  transform: translateY(-11.03px);
+}
+
+.connect:hover .mark .cut.back,
+.connect:focus-visible .mark .cut.back {
+  transform: translateY(5.94px);
+}
+
+.connect:hover .mark .layer.back,
+.connect:focus-visible .mark .layer.back {
+  transform: translateY(16.97px);
+}
+
+.check {
+  margin-top: 22px;
+}
+
+.check .line {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--slate-600);
+}
+
+/* Turnstile's own height, so the page doesn't move when its box draws. */
+.check .widget {
+  min-height: 65px;
+}
+
+.busy {
+  margin: 14px 0 0;
+  text-wrap: balance;
+  font-size: 15.5px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--busy);
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 26px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--slate-300);
+  color: var(--slate-600);
+  font-size: 15.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.code svg {
+  color: var(--slate-600);
+}
+
+.code:hover {
+  color: var(--slate-900);
+  border-color: var(--slate-500);
+}
+
+body:not([data-state="before"]) .intro {
+  flex-flow: row wrap;
+  justify-content: center;
+  column-gap: 16px;
+  padding-top: 96px;
+}
+
+body:not([data-state="before"]) .icon {
+  width: 40px;
+  height: 40px;
+}
+
+body:not([data-state="before"]) h1 {
+  margin: 0;
+  font-size: 42px;
+}
+
+/* On a line of its own, under the icon and the name. */
+body:not([data-state="before"]) .summary {
+  flex-basis: 100%;
+  margin-top: 14px;
+}
+
+body:not([data-state="before"]) .start {
+  display: none;
+}
+
+body:not([data-state="before"]) .code {
+  margin-top: 22px;
+}
+
+/* The run: the live view and the agent's steps (238). */
+
+.card {
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.run {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: start;
+  margin-top: 56px;
+}
+
+/* The agent's screen is 1280 by 720, under the viewer's bar (40px) and inside
+   the two borders: a box of that shape shows it with no bands around it. */
+.screen {
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.viewer {
+  width: 100%;
+  height: calc((100cqw - 2px) * 9 / 16 + 42px);
+  /* Room for the ended card on the narrowest phone. */
+  min-height: 232px;
+}
+
+.steps {
+  padding: 28px 24px 24px;
+}
+
+.label {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--slate-600);
+}
+
+.steps li + li {
+  border-top: 1px solid var(--slate-200);
+}
+
+.steps li::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--slate-300);
+}
+
+.steps li.now {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.steps li.now::before {
+  background: var(--live);
+}
+
+/* The result (239) and what stays afterwards (240). */
+
+.result,
+.stopped,
+.after {
+  margin-top: 32px;
+  padding: 36px 32px 32px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--orange);
+}
+
+.result h2,
+.stopped h2,
+.after h2 {
+  margin: 14px 0 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.stopped h2,
+.after h2 {
+  margin-top: 0;
+}
+
+.result .line,
+.stopped .line,
+.after .line {
+  margin: 12px 0 0;
+  max-width: 76ch;
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: var(--slate-600);
+  text-wrap: pretty;
+}
+
+.result .line {
+  max-width: none;
+}
+
+.stories {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--slate-200);
+}
+
+.stories li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.stories .n {
+  color: var(--slate-400);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stories .title {
+  min-width: 0;
+  font-size: 17.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stories .meta {
+  padding-left: 24px;
+  font-size: 15.5px;
+  color: var(--slate-500);
+  white-space: nowrap;
+}
+
+.share {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 14px 18px;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  background: var(--slate-50);
+}
+
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.who,
+.when {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.who strong,
+.when strong {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.who span,
+.when span {
+  font-size: 15.5px;
+  color: var(--slate-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.when {
+  margin-left: auto;
+  text-align: right;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--slate-200);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+
+.again {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.open:hover {
+  background: var(--slate-100);
+}
+
+/* Phones (236 and 239 phone). */
+
+@media (max-width: 900px) {
+  main {
+    padding: 0 24px 40px;
+  }
+
+  .run {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+}
+
+@media (max-width: 520px) {
+  h1 {
+    font-size: 34px;
+  }
+
+  .summary {
+    font-size: 17px;
+  }
+
+  .connect {
+    padding: 0 18px;
+  }
+
+  body:not([data-state="before"]) .intro {
+    padding-top: 40px;
+  }
+
+  /* Beside the icon on one line, on the narrowest phone too. */
+  body:not([data-state="before"]) h1 {
+    font-size: clamp(16px, 5.6vw, 26px);
+  }
+
+  body:not([data-state="before"]) .intro {
+    column-gap: 10px;
+  }
+
+  body:not([data-state="before"]) .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .result,
+  .stopped,
+  .after {
+    margin-top: 20px;
+    padding: 26px 20px 22px;
+  }
+
+  .result h2,
+  .stopped h2,
+  .after h2 {
+    font-size: 23px;
+  }
+
+  .result .line,
+  .stopped .line,
+  .after .line {
+    font-size: 16.5px;
+  }
+
+  .stories li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding: 14px 0;
+  }
+
+  .stories .title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stories .meta {
+    grid-column: 2;
+    padding: 4px 0 0;
+  }
+
+  .share {
+    flex-wrap: wrap;
+  }
+
+  .when {
+    margin-left: 58px;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark .layer,
+  .mark .cut,
+  .connect {
+    transition: none;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  // The Worker's code. The page's is checked by tsconfig.page.json, with the
+  // browser's types instead of Workers'.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["./upvote-digest/worker/**/*.ts"],
+  "exclude": ["node_modules"]
+}

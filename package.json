@@ -1,0 +1,19 @@
+{
+  "name": "demos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multifactor's demos: small apps of ours, built on the Multifactor API and the TypeScript SDK like any developer's app.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node upvote-digest/build.mjs",
+    "dev": "node upvote-digest/build.mjs && wrangler dev -c upvote-digest/wrangler.jsonc --port 9760",
+    "typecheck": "tsrs --noEmit && tsrs --noEmit -p tsconfig.page.json"
+  },
+  "dependencies": {
+    "@cloudflare/playwright": "1.3.0",
+    "multifactor": "^1.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

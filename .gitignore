@@ -1,0 +1,4 @@
+# The page's script, built by upvote-digest/build.mjs.
+upvote-digest/public/app.js
+.wrangler/
+.dev.vars

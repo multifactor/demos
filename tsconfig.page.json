@@ -1,0 +1,24 @@
+{
+  // The page's code, in the browser.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    "./upvote-digest/page/**/*.ts",
+    "./upvote-digest/worker/view.ts",
+    "./upvote-digest/worker/agent.ts",
+    "./upvote-digest/worker/digest.ts",
+    "./upvote-digest/worker/reader.ts"
+  ],
+  "exclude": ["node_modules"]
+}

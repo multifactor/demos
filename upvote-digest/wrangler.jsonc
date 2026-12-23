@@ -1,0 +1,110 @@
+{
+  // Hacker News Upvote Digest (#3777, lane DEMOS): the demo's page, its
+  // server routes, its agent, and each run's state, in one Worker of its
+  // own on its own subdomain. It reaches Multifactor only through the public
+  // API (api.multifactor.com) with the TypeScript SDK, as any developer's
+  // app does. The top level is production; env.staging is staging (D886).
+  // Deployed by CI only: .github/workflows/deploy-demos.yaml on a merge to
+  // main, and deploy-staging.yaml on a push to staging. The operator's steps
+  // (the demo organization, its one app, and its key) are in
+  // docs/runbooks/demos.md.
+  "name": "multifactor-upvote-digest",
+  "account_id": "dc14050c4aa447f13de91b44af7e9423",
+  "compatibility_date": "2025-10-25",
+  // Playwright for Workers (@cloudflare/playwright) needs Node's APIs.
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./worker/index.ts",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "upvote-digest.multifactor.com",
+      "custom_domain": true,
+    },
+  ],
+  // The page (./public; app.js is built by build.mjs). The Worker answers
+  // first, so the page gets its security headers for this stage.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+  },
+  // Cloudflare Browser Rendering: the agent's browser, in our own account
+  // (the swarm's decision 7). It takes the session's cookie, so the session
+  // has its live view and replay.
+  "browser": { "binding": "BROWSER" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "RUNS", "class_name": "DemoRun" },
+      { "name": "GUARDS", "class_name": "DemoGuard" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DemoRun", "DemoGuard"] },
+  ],
+  // The demo app's API key, and the robot check's secret: Secrets Store
+  // entries (D1274), never Worker secrets. TURNSTILE_SECRET_KEY is the API's
+  // own entry; Turnstile's site key is the same widget's, which deploy-demos
+  // passes in from the repository's NEXT_PUBLIC_TURNSTILE_SITE_KEY.
+  "secrets_store_secrets": [
+    {
+      "binding": "MULTIFACTOR_API_KEY",
+      "store_id": "e15e6707b24a417da310aef4e14b2897",
+      "secret_name": "UPVOTE_DIGEST__MULTIFACTOR_API_KEY",
+    },
+    {
+      "binding": "TURNSTILE_SECRET_KEY",
+      "store_id": "e15e6707b24a417da310aef4e14b2897",
+      "secret_name": "TURNSTILE_SECRET_KEY",
+    },
+  ],
+  "vars": {
+    "MULTIFACTOR_API_URL": "https://api.multifactor.com/v1",
+    "CONNECT_ORIGIN": "https://connect.multifactor.com",
+    "VIEWER_ORIGIN": "https://multifactor.tv",
+    "LITE_ORIGIN": "https://app.multifactor.com",
+    "TURNSTILE_SITE_KEY": "",
+  },
+  "observability": { "enabled": true },
+  "env": {
+    "staging": {
+      "name": "multifactor-upvote-digest-staging",
+      "account_id": "ee09b126049a8d1ff971a8c4ed2843d9",
+      "routes": [
+        {
+          "pattern": "upvote-digest.multifactor.review",
+          "custom_domain": true,
+        },
+      ],
+      "browser": { "binding": "BROWSER" },
+      "durable_objects": {
+        "bindings": [
+          { "name": "RUNS", "class_name": "DemoRun" },
+          { "name": "GUARDS", "class_name": "DemoGuard" },
+        ],
+      },
+      "secrets_store_secrets": [
+        {
+          "binding": "MULTIFACTOR_API_KEY",
+          "store_id": "76dd3a2f1df9499c8b177833ebd1fe53",
+          "secret_name": "UPVOTE_DIGEST__MULTIFACTOR_API_KEY",
+        },
+        {
+          "binding": "TURNSTILE_SECRET_KEY",
+          "store_id": "76dd3a2f1df9499c8b177833ebd1fe53",
+          "secret_name": "TURNSTILE_SECRET_KEY",
+        },
+      ],
+      // Staging's own sites (decision 6). The robot check is off here, as
+      // every challenge of ours is on staging (D988).
+      "vars": {
+        "MULTIFACTOR_API_URL": "https://api.multifactor.review/v1",
+        "CONNECT_ORIGIN": "https://connect.multifactor.review",
+        "VIEWER_ORIGIN": "https://tv.multifactor.review",
+        "LITE_ORIGIN": "https://app.multifactor.review",
+        "STAGE": "staging",
+        "TURNSTILE_SITE_KEY": "",
+      },
+    },
+  },
+}

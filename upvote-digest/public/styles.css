@@ -429,6 +429,10 @@ body:not([data-state="before"]) .code {
   border-bottom: 1px solid var(--slate-200);
 }
 
+.stories li:last-child {
+  border-bottom: 0;
+}
+
 .stories .n {
   color: var(--slate-400);
   font-size: 16px;

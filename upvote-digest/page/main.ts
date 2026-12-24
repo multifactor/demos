@@ -1,7 +1,8 @@
 // The demo's page (#3777, screens 236-240 and 247). One button opens the
-// real Multifactor window with the TypeScript SDK; once the visitor shares,
-// the page asks its server where the run is, once a second, and shows the
-// agent's browser live, its steps newest first, the result, and what stays.
+// real Multifactor window with the TypeScript SDK; once the visitor has shared
+// and the window has closed, the page starts the run, asks its server where it
+// is, once a second, and shows the agent's browser live, its steps newest
+// first, the result, and what stays.
 
 import { openPortal, type PortalForPage } from "multifactor/browser";
 import { mountViewer, type Viewer } from "multifactor/viewer";
@@ -153,17 +154,21 @@ async function connect() {
   let making: Promise<Made> | undefined;
   let answer: string;
   let made: Made;
+  let onClose!: () => void;
+  const closed = new Promise<void>(resolve => (onClose = resolve));
   try {
     answer = await openPortal(
       () => {
         making = makeRun();
         return making.then(run => run.portal);
       },
-      { connectOrigin: status.connectOrigin }
+      { connectOrigin: status.connectOrigin, onClose }
     );
     // Cancelled, or the window failed: the button again.
     if (answer !== "shared" || !making) return before();
     made = await making;
+    // The run is short: it starts once the visitor is back on this page.
+    await closed;
   } catch (error) {
     const why = error instanceof NoRun ? error.why : "broken";
     showRefusal(why === "check" ? null : why);

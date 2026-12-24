@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@cloudflare/playwright": "1.3.0",
-    "multifactor": "^1.0.2"
+    "multifactor": "^1.0.3"
   },
   "devDependencies": {
     "esbuild": "0.28.1"
